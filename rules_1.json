@@ -1,0 +1,58 @@
+[
+  {
+    "id": 10,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||google.com/search*tbm=nws",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 11,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||news.google.com",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 40,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||politico.com",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 41,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||cnn.com",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 42,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||nytimes.com",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 30,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||news.ycombinator.com",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 31,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||reddit.com",
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]
