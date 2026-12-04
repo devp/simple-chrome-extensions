@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>New Tab</title>
+  <style>
+    /* --chrome-bg: Chrome's pre-paint tab colour; unmeasured defaults, tweak to match */
+    :root { --chrome-bg: rgb(70, 56, 58); --grad: linear-gradient(160deg, #ebe7e1 0%, #d8d1c7 100%); color: #2a2623; }
+    @media (prefers-color-scheme: dark) {
+      :root { --chrome-bg: rgb(70, 56, 58); --grad: linear-gradient(160deg, #2f2b27 0%, #1f1c19 100%); color: #e4dfd8; }
+    }
+    html { height: 100%; background: var(--chrome-bg); color: #2a2623; }
+    body { margin: 0; height: 100%; display: grid; place-items: center;
+           font: 300 2rem/1 system-ui, serif; letter-spacing: 0.04em; }
+    @media (prefers-color-scheme: dark) {
+      html { background: var(--chrome-bg); color: #e4dfd8; }
+    }
+    h1 { font-family: serif; opacity: 0.2; }
+  </style>
+</head>
+<body>
+  <!-- <h1>new tab</h1> -->
+</body>
+</html>
