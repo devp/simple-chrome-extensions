@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Blocked</title>
+<style>
+  body { font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #1a1a1a; color: #eee; }
+  .card { max-width: 480px; width: 100%; text-align: center; padding: 24px; }
+  h1 { font-size: 20px; }
+  code { display: block; margin-top: 8px; word-break: break-all; color: #f88; user-select: all; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .label { display: block; margin-top: 16px; font-size: 12px; color: #888; text-align: left; }
+  a { color: #6cf; }
+  form { text-align: left; margin-top: 24px; padding-top: 16px; border-top: 1px solid #333; }
+  form h2 { font-size: 14px; margin: 0 0 8px; }
+  form p { font-size: 12px; color: #aaa; margin: 4px 0 8px; }
+  input { display: block; width: 100%; box-sizing: border-box; margin: 6px 0; padding: 6px 8px; font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #111; color: #eee; border: 1px solid #444; }
+  .slug { font: 20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.15em; color: #fc6; user-select: none; -webkit-user-select: none; pointer-events: none; }
+  .error { color: #f66; font-size: 12px; min-height: 1em; }
+  .candidates { color: #ccc; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Navigation blocked</h1>
+    <p id="reason">This site isn't on your allow list.</p>
+    <span class="label">URL</span>
+    <code id="blocked-url"></code>
+    <span class="label" id="decoded-label" hidden>Decoded</span>
+    <code id="blocked-url-decoded" hidden></code>
+
+    <form id="allow-form" hidden autocomplete="off">
+      <h2>Allow permanently</h2>
+      <p>Type one of <span class="candidates" id="allow-candidates"></span> exactly. No pasting; any mistake or deletion clears the field.</p>
+      <input id="allow-input" spellcheck="false" autocapitalize="off" />
+      <button type="submit">Allow &amp; reload</button>
+      <div class="error" id="allow-error"></div>
+    </form>
+
+    <form id="temp-form" hidden autocomplete="off">
+      <h2>Unblock temporarily</h2>
+      <div class="slug" id="temp-slug"></div>
+      <label id="temp-password-label" for="temp-password">Password:</label>
+      <input id="temp-password" type="password" placeholder="password" />
+      <label for="temp-slug-input">Retype:</label>
+      <input id="temp-slug-input" spellcheck="false" autocapitalize="off" placeholder="code above" />
+      <button type="submit">Unblock</button>
+      <div class="error" id="temp-error"></div>
+    </form>
+
+    <p><a href="options.html">Manage allow list</a></p>
+  </div>
+  <script src="common.js"></script>
+  <script src="config.example.js"></script>
+  <script src="config.js"></script>
+  <script src="blocked.js"></script>
+</body>
+</html>
