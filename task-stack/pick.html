@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Which task?</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  .card { width: 100%; max-width: 480px; padding: 24px; }
+  li button { width: 100%; text-align: left; display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Which task is this for?</h1>
+    <code id="url"></code>
+    <h2>Stack</h2>
+    <ol id="tasks"></ol>
+    <h2>New task</h2>
+    <form id="push" autocomplete="off">
+      <input id="name" placeholder="Name it to push it" autofocus />
+    </form>
+    <p><button id="pin"><kbd>^</kbd> Pin tab (no task)</button></p>
+    <p class="muted">Empty field: <kbd>1</kbd>–<kbd>9</kbd> pick a task · <kbd>^</kbd> pin · <kbd>Esc</kbd> cancel</p>
+    <div class="error" id="error"></div>
+  </div>
+  <script src="pick.js"></script>
+</body>
+</html>

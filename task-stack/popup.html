@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="style.css" />
+<style>body { width: 320px; padding: 12px; }</style>
+</head>
+<body>
+  <form id="push" autocomplete="off">
+    <input id="name" placeholder="Push a task…" autofocus />
+  </form>
+  <h2>Stack</h2>
+  <ol id="stack"></ol>
+  <p class="muted" id="empty" hidden>No task. Browsing is gated until you push one.</p>
+  <h2>Done</h2>
+  <ul id="archive"></ul>
+  <div class="error" id="error"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
