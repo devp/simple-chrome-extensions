@@ -13,6 +13,7 @@ var HARD_BLOCKLIST = [
 // list (not auto-allowed).
 var HARD_BLOCKLIST_EXCEPTIONS = [
   "music.youtube.com",
+  "accounts.youtube.com",
 ];
 
 // Defines how much time if no password.
