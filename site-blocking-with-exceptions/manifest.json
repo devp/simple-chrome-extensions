@@ -3,7 +3,7 @@
   "name": "Site Allow List",
   "version": "1.0.0",
   "description": "Blocks navigation to any domain not on a manually maintained allow list.",
-  "permissions": ["webNavigation", "storage", "tabs"],
+  "permissions": ["webNavigation", "storage", "tabs", "alarms"],
   "host_permissions": ["<all_urls>"],
   "background": {
     "service_worker": "background.js"
@@ -14,6 +14,16 @@
   },
   "action": {
     "default_popup": "options.html",
-    "default_title": "Site Allow List"
+    "default_title": "Site Allow List",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
   }
 }
