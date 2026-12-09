@@ -8,6 +8,7 @@
   body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
   .card { width: 100%; max-width: 480px; padding: 24px; }
   li button { width: 100%; text-align: left; display: flex; gap: 8px; }
+  .slug { font: 20px ui-monospace, Menlo, monospace; letter-spacing: 0.15em; color: #fc6; user-select: none; -webkit-user-select: none; pointer-events: none; margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -21,6 +22,11 @@
       <input id="name" placeholder="Name it to push it" autofocus />
     </form>
     <p><button id="pin"><kbd>^</kbd> Pin tab (no task)</button></p>
+    <h2>Ignore stack rules for 30 min</h2>
+    <form id="bypass" autocomplete="off">
+      <div class="slug" id="bypass-slug"></div>
+      <input id="bypass-input" spellcheck="false" autocapitalize="off" placeholder="Retype the code above" />
+    </form>
     <p class="muted">Empty field: <kbd>1</kbd>–<kbd>9</kbd> pick a task · <kbd>^</kbd> pin · <kbd>Esc</kbd> cancel</p>
     <div class="error" id="error"></div>
   </div>

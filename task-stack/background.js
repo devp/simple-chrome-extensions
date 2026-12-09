@@ -1,6 +1,7 @@
 // State: stack = [{id, name, groupId, created}], top = last. archive = newest first.
 const COLORS = ["blue", "purple", "cyan", "green", "orange", "pink", "yellow", "red", "grey"];
 const ARCHIVE_MAX = 200;
+const BYPASS_MINUTES = 30;
 
 // Serialize read-modify-write of storage across async listeners.
 let lock = Promise.resolve();
@@ -20,7 +21,20 @@ async function save(state) {
   await render(state.stack);
 }
 
+async function bypassLeft() {
+  const { bypassUntil = 0 } = await chrome.storage.local.get("bypassUntil");
+  return Math.max(0, bypassUntil - Date.now());
+}
+
 async function render(stack) {
+  const left = await bypassLeft();
+  if (left) {
+    const min = Math.ceil(left / 60_000);
+    await chrome.action.setBadgeText({ text: `${min}m` });
+    await chrome.action.setBadgeBackgroundColor({ color: "#d70" });
+    await chrome.action.setTitle({ title: `Stack rules off: ${min} min left` });
+    return;
+  }
   const top = stack.at(-1);
   await chrome.action.setBadgeText({ text: top ? top.name.slice(0, 4) : "0" });
   await chrome.action.setBadgeBackgroundColor({ color: top ? "#3a6" : "#80868b" });
@@ -110,6 +124,23 @@ async function assign(taskId, tabId) {
   await raise(taskId, { activate: false });
 }
 
+async function bypass() {
+  await chrome.storage.local.set({ bypassUntil: Date.now() + BYPASS_MINUTES * 60_000 });
+  await chrome.alarms.create("bypass", { periodInMinutes: 1 });
+  await render((await load()).stack);
+}
+
+chrome.alarms.onAlarm.addListener((a) =>
+  locked(async () => {
+    if (a.name !== "bypass") return;
+    if (!(await bypassLeft())) {
+      await chrome.alarms.clear("bypass");
+      await chrome.storage.local.remove("bypassUntil");
+    }
+    await render((await load()).stack);
+  }),
+);
+
 // --- Gate: every http(s) tab in a normal window belongs to a task group. ---
 
 chrome.webNavigation.onBeforeNavigate.addListener(async (d) => {
@@ -118,6 +149,7 @@ chrome.webNavigation.onBeforeNavigate.addListener(async (d) => {
   if (!tab || tab.groupId !== -1 || tab.pinned || tab.incognito) return;
   const win = await chrome.windows.get(tab.windowId);
   if (win.type !== "normal") return; // installed-app / popup windows are exempt
+  if (await bypassLeft()) return;
 
   if (tab.openerTabId != null) {
     const opener = await chrome.tabs.get(tab.openerTabId).catch(() => null);
@@ -199,6 +231,9 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
         break;
       case "assign":
         await assign(msg.taskId, msg.tabId);
+        break;
+      case "bypass":
+        await bypass();
         break;
     }
     if (msg.url && msg.tabId != null) await chrome.tabs.update(msg.tabId, { url: msg.url });
