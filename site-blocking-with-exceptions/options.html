@@ -14,6 +14,12 @@
   button[type="submit"] { padding: 4px 10px; }
   p.empty { color: #888; font-size: 12px; }
   p.error { color: #c00; font-size: 12px; }
+  [hidden] { display: none !important; }
+  section { margin-top: 16px; padding-top: 12px; border-top: 1px solid #ddd; font-size: 13px; }
+  #temp-form { display: block; }
+  #temp-form input { display: block; width: 100%; box-sizing: border-box; margin: 4px 0; padding: 4px 6px; font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .slug { font: 16px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.15em; color: #b60; user-select: none; -webkit-user-select: none; pointer-events: none; margin: 6px 0; }
+  .error { color: #c00; font-size: 12px; min-height: 1em; }
 </style>
 </head>
 <body>
@@ -25,9 +31,27 @@
     <button type="submit">Add</button>
   </form>
   <p class="error" id="error-msg" hidden></p>
+
+  <section>
+    <h1>Pause blocker (all sites)</h1>
+    <div id="pause-active" hidden>
+      <p>Paused until <strong id="pause-until"></strong>. Hard-blocked sites stay blocked.</p>
+      <button id="pause-resume">Resume blocking now</button>
+    </div>
+    <form id="temp-form" hidden autocomplete="off">
+      <label id="temp-password-label" for="temp-password">Password:</label>
+      <input id="temp-password" type="password" placeholder="password" />
+      <div class="slug" id="temp-slug"></div>
+      <label for="temp-slug-input">Retype:</label>
+      <input id="temp-slug-input" spellcheck="false" autocapitalize="off" placeholder="code above" />
+      <button type="submit">Pause</button>
+      <div class="error" id="temp-error"></div>
+    </form>
+  </section>
   <script src="common.js"></script>
   <script src="config.example.js"></script>
   <script src="config.js"></script>
+  <script src="unlock.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

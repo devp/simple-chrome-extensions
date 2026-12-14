@@ -76,3 +76,29 @@ form.addEventListener("submit", async (e) => {
 });
 
 render();
+
+const pauseActive = document.getElementById("pause-active");
+const tempForm = document.getElementById("temp-form");
+let pauseTimer;
+
+async function renderPause() {
+  clearTimeout(pauseTimer);
+  const until = await getPausedUntil();
+  pauseActive.hidden = !until;
+  tempForm.hidden = !!until || !pauseAvailable;
+  if (until) {
+    document.getElementById("pause-until").textContent = new Date(until).toLocaleTimeString();
+    pauseTimer = setTimeout(renderPause, until - Date.now());
+  }
+}
+
+document.getElementById("pause-resume").addEventListener("click", async () => {
+  await setPausedUntil(0);
+  renderPause();
+});
+
+const pauseAvailable = setUpTempForm(async (minutes) => {
+  await setPausedUntil(Date.now() + minutes * 60_000);
+  renderPause();
+});
+renderPause();

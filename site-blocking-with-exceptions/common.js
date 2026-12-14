@@ -47,3 +47,15 @@ async function addTempAllow(domain, minutes) {
   active[domain] = Date.now() + minutes * 60_000;
   await chrome.storage.local.set({ [TEMP_KEY]: active });
 }
+
+// Global pause: every non-hard-blocked site allowed until this time (ms).
+const PAUSE_KEY = "pausedUntil";
+
+async function getPausedUntil() {
+  const { [PAUSE_KEY]: until = 0 } = await chrome.storage.local.get(PAUSE_KEY);
+  return until > Date.now() ? until : 0;
+}
+
+async function setPausedUntil(until) {
+  await chrome.storage.local.set({ [PAUSE_KEY]: until });
+}

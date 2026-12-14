@@ -28,6 +28,8 @@ chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
     return;
   }
 
+  if (await getPausedUntil()) return;
+
   const allowedDomains = await getAllowedDomains();
   if (hostnameIsAllowed(url.hostname, allowedDomains)) return;
 
