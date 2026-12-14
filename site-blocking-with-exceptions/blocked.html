@@ -37,7 +37,7 @@
     </form>
 
     <form id="temp-form" hidden autocomplete="off">
-      <h2>Unblock temporarily</h2>
+      <h2>Unblock <span class="candidates" id="temp-domain"></span> temporarily</h2>
       <label id="temp-password-label" for="temp-password">Password:</label>
       <input id="temp-password" type="password" placeholder="password" />
       <div class="slug" id="temp-slug"></div>
@@ -52,6 +52,7 @@
   <script src="common.js"></script>
   <script src="config.example.js"></script>
   <script src="config.js"></script>
+  <script src="unlock.js"></script>
   <script src="blocked.js"></script>
 </body>
 </html>
